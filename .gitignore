@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+.conda/
+conda-env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Generated Output Files
+COCO/images/instances/
+COCO/images/masks_indexed/
+COCO/images/masks_by_class/
+COCO/images/visuals/
+COCO/images/manifest.csv
+Images/
+
+# Keep directory structure with .gitkeep
+!.gitkeep
+
+# Logs
+*.log
+
+# OS Files
+Thumbs.db
+.DS_Store

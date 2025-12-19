@@ -1,0 +1,36 @@
+{
+    "licenses": [{ "name": "", "id": 0, "url": "" }],
+    "info": {
+        "contributor": "",
+        "date_created": "",
+        "description": "",
+        "url": "",
+        "version": "",
+        "year": ""
+    },
+    "categories": [{ "id": 1, "name": "Incisor", "supercategory": "" }],
+    "images": [
+        {
+            "id": 1,
+            "width": 1024,
+            "height": 1024,
+            "file_name": "*.png",
+            "license": 0,
+            "flickr_url": "",
+            "coco_url": "",
+            "date_captured": 0
+        }
+    ],
+    "annotations": [
+        {
+            "id": 1,
+            "image_id": 1,
+            "category_id": 3,
+            "segmentation": [[1.1, 2.2, 3.3, 4.4, 5.5]],
+            "area": 8101.0,
+            "bbox": [297.38, 339.86, 79.52, 181.36],
+            "iscrowd": 0,
+            "attributes": { "occluded": false }
+        }
+    ]
+}
