@@ -45,3 +45,7 @@ Images/
 # OS Files
 Thumbs.db
 .DS_Store
+
+40 49.json
+50 75.json
+instances_default.json
