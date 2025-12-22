@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 
 def image_number(image):
@@ -32,33 +33,50 @@ def process_coco(coco, start_image_id, start_ann_id):
 
 
 def main():
-    with open("../40 49.json", "r") as f:
-        coco1 = json.load(f)
+ 
+    # Get all matching JSON files
+    tasks_dir = Path("../COCO/tasks")
+    json_files = sorted(tasks_dir.glob("instances_default*.json"))
 
-    with open("../50 75.json", "r") as f:
-        coco2 = json.load(f)
+    if not json_files:
+        print(f"Error: No files found in {tasks_dir}")
+        return
 
-    # ! These lists will serve as universal storages for images and annotations. Avvoids duplication and overlapping ids
+    print(f"Found {len(json_files)} files:")
+    for f in json_files:
+        print(f"  - {f.name}")
+
     global_images = []
-    global_annoations = []
+    global_annotations = []
 
     img_id = 1
     ann_id = 1
 
-    for coco in [coco1, coco2]:
+    for json_file in json_files:
+        print(f"Processing: {json_file.name}")
+        with json_file.open("r") as f:
+            coco = json.load(f)
+
         imgs, anns, img_id, ann_id = process_coco(coco, img_id, ann_id)
         global_images.extend(imgs)
-        global_annoations.extend(anns)
+        global_annotations.extend(anns)
+
+    # Use first file's metadata
+    with json_files[0].open("r") as f:
+        first_coco = json.load(f)
 
     merged_data = {
-        "licenses": coco1.get("licenses", []),
-        "info": coco1.get("info", {}),
-        "categories": coco1["categories"],
+        "licenses": first_coco.get("licenses", []),
+        "info": first_coco.get("info", {}),
+        "categories": first_coco["categories"],
         "images": global_images,
-        "annotations": global_annoations,
+        "annotations": global_annotations,
     }
-    with open("../COCO/annotations/instances_default.json", "w") as f:
+
+    output_path = Path("../COCO/annotations/instances_default.json")
+    with output_path.open("w") as f:
         json.dump(merged_data, f, indent=2)
+    
 
 
 if __name__ == "__main__":
