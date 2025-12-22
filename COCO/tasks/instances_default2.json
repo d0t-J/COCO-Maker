@@ -1,0 +1,57 @@
+{
+    "instructions": "Dummy file - replace with original COCO task file. Rename as instances_default#.json (replace # with task no. corresponding to your name on the list). Remove the instructions key as wlel ",
+    "licenses": [
+        {
+            "name": "",
+            "id": 0,
+            "url": ""
+        }
+    ],
+    "info": {
+        "contributor": "",
+        "date_created": "",
+        "description": "Placeholder file for COCO annotations",
+        "url": "",
+        "version": "",
+        "year": ""
+    },
+    "categories": [
+        {
+            "id": 1,
+            "name": "Incisor",
+            "supercategory": ""
+        },
+        {
+            "id": 2,
+            "name": "Canine",
+            "supercategory": ""
+        },
+        {
+            "id": 3,
+            "name": "Premolar",
+            "supercategory": ""
+        },
+        {
+            "id": 4,
+            "name": "Molar",
+            "supercategory": ""
+        },
+        {
+            "id": 5,
+            "name": "Lower Teeth",
+            "supercategory": ""
+        },
+        {
+            "id": 6,
+            "name": "Upper Teeth",
+            "supercategory": ""
+        },
+        {
+            "id": 7,
+            "name": "Filling",
+            "supercategory": ""
+        }
+    ],
+    "images": [],
+    "annotations": []
+}
