@@ -6,99 +6,60 @@ def image_number(image):
     return int(image["file_name"][:-4])
 
 
+def process_coco(coco, start_image_id, start_ann_id):
+    image_id_map = {}
+    new_images = []
+    new_annotations = []
 
+    images = sorted(coco["images"], key=image_number)
+    annotations = coco["annotations"]
 
-with open("../40 49.json", "r") as f:
-    coco1 = json.load(f)
+    for image in images:
+        old_id = image["id"]
+        image["id"] = start_image_id
+        image_id_map[old_id] = start_image_id
+        new_images.append(image)
+        start_image_id += 1
 
-with open("../50 75.json", "r") as f:
-    coco2 = json.load(f)
-
-
-# print(
-#     f"Images\nCOCO1: {len(coco1['images'])}\nCOCO2: {len(coco2['images'])}\n\nAnnotations:\nCOCO1: {len(coco1['annotations'])}\nCOCO2: {len(coco2['annotations'])}"
-# )
-images = coco1["images"] + coco2["images"]
-annotations = coco1["annotations"] + coco2["annotations"]
-
-images1 = coco1["images"]
-images2 = coco2["images"]
-
-annotaions1 = coco1["annotations"]
-annotaions2 = coco2["annotations"]
-
-# print(
-#     len(images),
-#     "\t",
-#     len(annotations),
-#     "\t",
-#     type(images),
-#     "\n",
-#     images[:20],
-# )
-
-images = sorted(images, key=image_number)
-
-# print(
-#     len(images),
-#     "\t",
-#     len(annotations),
-#     "\t",
-#     type(images),
-#     "\n",
-#     images[:20],
-# )
-
-# print(images[::35])
-
-image_id_map = {}
-
-for new_id, image in enumerate(images, start=1):
-    image_id_map[new_id] = image
-
-# ! Print Newly Mapped Image IDs
-print(len(image_id_map))
-# print(image_id_map[36])
-
-for image in image_id_map.items():
-    print(image)
-
-
-# !Before annotations are updated
-# for ann in annotations:
-#     print(ann)
-#     break
-
-
-for new_id, image in image_id_map.items():
-    old_id = image["id"]
-    image["id"] = new_id
-    # ! Test check
-    if old_id == 11:
-        print(image)
     for ann in annotations:
-        if ann["image_id"] == old_id:
-            ann["image_id"] = new_id
+        ann["id"] = start_ann_id
+        old_ann_img_id = ann["image_id"]
+        ann["image_id"] = image_id_map[old_ann_img_id]
+        new_annotations.append(ann)
+        start_ann_id += 1
+
+    return new_images, new_annotations, start_image_id, start_ann_id
 
 
-# !After annotations are updated
-# for ann in annotations:
-#     # print(f"{ann['image_id']}\t\t{ann['id']}")
-#     print(type(ann))
-#     print(ann)
-#     break
+def main():
+    with open("../40 49.json", "r") as f:
+        coco1 = json.load(f)
+
+    with open("../50 75.json", "r") as f:
+        coco2 = json.load(f)
+
+    # ! These lists will serve as universal storages for images and annotations. Avvoids duplication and overlapping ids
+    global_images = []
+    global_annoations = []
+
+    img_id = 1
+    ann_id = 1
+
+    for coco in [coco1, coco2]:
+        imgs, anns, img_id, ann_id = process_coco(coco, img_id, ann_id)
+        global_images.extend(imgs)
+        global_annoations.extend(anns)
+
+    merged_data = {
+        "licenses": coco1.get("licenses", []),
+        "info": coco1.get("info", {}),
+        "categories": coco1["categories"],
+        "images": global_images,
+        "annotations": global_annoations,
+    }
+    with open("../COCO/annotations/merged.json", "w") as f:
+        json.dump(merged_data, f, indent=2)
 
 
-# ! Annotations check
-# count = 0
-
-# for ann in annotations:
-#     if count <= 2:
-#         if ann["image_id"] == 11:
-#             print(ann)
-#             print()
-#             count += 1
-#         # if ann["image_id"] == 35:
-#         #     print(ann)
-#         #     print()
-#         #     count += 1
+if __name__ == "__main__":
+    main()
