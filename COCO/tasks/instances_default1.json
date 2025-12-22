@@ -1,5 +1,5 @@
 {
-    "instructions": "Dummy file - replace with original COCO task file. Rename as instances_default#.json (replace # with task no. corresponding to your name on the list). Remove the instructions key as wlel ",
+    "instructions": "Dummy file - replace with original COCO task file. Rename as instances_default#.json (replace # with task no. corresponding to your name on the list). Remove the instructions key as well",
     "licenses": [
         {
             "name": "",
