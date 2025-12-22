@@ -57,7 +57,7 @@ def main():
         "images": global_images,
         "annotations": global_annoations,
     }
-    with open("../COCO/annotations/merged.json", "w") as f:
+    with open("../COCO/annotations/instances_default.json", "w") as f:
         json.dump(merged_data, f, indent=2)
 
 
